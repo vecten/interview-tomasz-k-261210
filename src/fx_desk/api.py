@@ -6,11 +6,13 @@ from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
+from pydantic import AwareDatetime
 
 from fx_desk import rates
 from fx_desk.data import Store, load_store
 
 GROUP_CURRENCY = "EUR"
+CCY_PATTERN = r"^[A-Z]{3}$"
 MINOR_UNITS = {"JPY": 0}
 
 app = FastAPI(
@@ -69,11 +71,11 @@ def list_entities(store: StoreDep) -> list[dict[str, str]]:
 def convert(
     store: StoreDep,
     amount: Decimal,
-    from_ccy: Annotated[str, Query(alias="from")],
-    to_ccy: Annotated[str, Query(alias="to")],
-    at: datetime,
+    from_ccy: Annotated[str, Query(alias="from", pattern=CCY_PATTERN)],
+    to_ccy: Annotated[str, Query(alias="to", pattern=CCY_PATTERN)],
+    at: AwareDatetime,
     entity: str,
-    as_known_at: datetime | None = None,
+    as_known_at: AwareDatetime | None = None,
 ) -> dict:
     if entity not in store.entities:
         raise HTTPException(404, f"unknown entity {entity}")
@@ -94,8 +96,8 @@ def monthly_report(
     store: StoreDep,
     entity_id: str,
     month: Annotated[str, Query(pattern=r"^\d{4}-\d{2}$")],
-    currency: str = GROUP_CURRENCY,
-    as_known_at: datetime | None = None,
+    currency: Annotated[str, Query(pattern=CCY_PATTERN)] = GROUP_CURRENCY,
+    as_known_at: AwareDatetime | None = None,
 ) -> dict:
     """Transactions booked by an entity in a month, converted into `currency`.
 
