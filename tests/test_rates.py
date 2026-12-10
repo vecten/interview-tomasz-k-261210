@@ -194,6 +194,16 @@ def csv_query(
             None,
             id="P7-cross-unpublished-leg",
         ),
+        pytest.param(
+            csv_query("EUR", "USD", "0001-01-01T00:00:00Z", NEW_YORK),
+            None,
+            id="at-before-year-1-in-entity-time",
+        ),
+        pytest.param(
+            csv_query("EUR", "USD", "9999-12-31T23:59:59-12:00"),
+            None,
+            id="at-after-year-9999-in-entity-time",
+        ),
     ],
 )
 def test_resolves_rate_from_csv(rate_query: RateQuery, expected: Decimal | None):
@@ -295,6 +305,12 @@ def test_unknown_entity_timezone_raises_zoneinfo_error():
         resolve_rate(
             CSV_PUBLICATIONS, csv_query("EUR", "USD", "2025-04-08T17:00:00+02:00", "Mars/Base")
         )
+
+
+def test_day_before_period_is_none_even_with_a_rate():
+    """R13: rates.csv has no March rows, so E13 alone does not exercise the lower bound."""
+    usd = pub("USD", "1.08", date(2025, 3, 31), "2025-03-31T14:00:00Z")
+    assert resolve_rate([usd], query("EUR", "USD", "2025-03-31T17:00:00+02:00")) is None
 
 
 def test_covered_period_constants():

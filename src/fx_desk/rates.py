@@ -67,7 +67,10 @@ def resolve_rate(publications: list[RatePublication], query: RateQuery) -> Decim
     if query.from_ccy == query.to_ccy:
         return Decimal(1)
 
-    day = query.at.astimezone(ZoneInfo(query.entity_tz)).date()
+    try:
+        day = query.at.astimezone(ZoneInfo(query.entity_tz)).date()
+    except OverflowError:  # local date outside years 1-9999, so outside the covered period
+        return None
     if not COVERED_FROM <= day <= COVERED_TO:
         return None
 
