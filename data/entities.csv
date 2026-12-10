@@ -1,0 +1,6 @@
+id,name,country,timezone,currency
+valmora-pl,Valmora Polska sp. z o.o.,PL,Europe/Warsaw,PLN
+valmora-de,Valmora Deutschland GmbH,DE,Europe/Berlin,EUR
+valmora-uk,Valmora UK Ltd,GB,Europe/London,GBP
+valmora-us,Valmora Inc.,US,America/New_York,USD
+valmora-jp,Valmora Japan K.K.,JP,Asia/Tokyo,JPY

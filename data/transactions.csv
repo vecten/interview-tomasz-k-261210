@@ -1,0 +1,20 @@
+entity_id,id,amount,currency,booked_at,description
+valmora-pl,PL-0001,18450.00,PLN,2025-04-02T09:12:00+02:00,Office lease April
+valmora-pl,PL-0002,3200.00,USD,2025-04-09T11:40:00+02:00,Cloud hosting invoice
+valmora-pl,PL-0003,2750.00,USD,2025-04-10T15:05:00+02:00,Software licences
+valmora-pl,PL-0004,96300.00,PLN,2025-04-29T10:00:00+02:00,Payroll April
+valmora-pl,PL-0005,1500.00,EUR,2025-04-19T12:00:00+02:00,Conference tickets
+valmora-de,DE-0001,42000.00,EUR,2025-04-03T10:00:00+02:00,Consulting retainer
+valmora-de,DE-0002,8800.00,GBP,2025-04-14T16:20:00+02:00,UK subcontractor
+valmora-de,DE-0003,12500.00,USD,2025-04-21T09:30:00+02:00,Hardware purchase
+valmora-uk,UK-0001,15600.00,GBP,2025-04-07T09:00:00+01:00,Rent Q2 instalment
+valmora-uk,UK-0002,4100.00,EUR,2025-04-17T17:45:00+01:00,Travel
+valmora-uk,UK-0003,2300.00,GBP,2025-04-26T11:00:00+01:00,Weekend event catering
+valmora-us,US-0001,56000.00,USD,2025-04-01T13:00:00-04:00,Customer refund
+valmora-us,US-0002,9900.00,USD,2025-04-11T22:30:00-04:00,Marketing campaign
+valmora-us,US-0003,7400.00,USD,2025-04-13T21:00:00-04:00,Contractor payout
+valmora-us,US-0004,3000.00,GBP,2025-04-24T10:15:00-04:00,UK legal fees
+valmora-jp,JP-0001,1250000,JPY,2025-04-04T10:00:00+09:00,Office lease April
+valmora-jp,JP-0002,830000,JPY,2025-04-10T14:00:00+09:00,Equipment
+valmora-jp,JP-0003,460000,JPY,2025-04-14T07:30:00+09:00,Early shipment
+valmora-jp,JP-0004,5200.00,USD,2025-04-22T09:00:00+09:00,US vendor invoice
